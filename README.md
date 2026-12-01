@@ -38,3 +38,11 @@ From the repository root, run the following commands.
     /tmp/register-verify 12 13 14 15 16
 
 The manuscript, verification programs and data are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Degree 28 follow-up, December 1, 2026
+
+On November 30, @555tery reported that the global maximum for the degree-28 register is 2683148454825/268435455, attained exactly at lengths 21537109 and 246898346. The contributor described a branch-and-bound proof and a separate exact check of the two lengths. [Original report](https://github.com/lefttosolve2/open-math-agents/pull/155507#issuecomment-7289161654)
+
+We independently swept all 268435455 cyclic starting positions at each reported length. In both sweeps the minimum of 2M D was 272070771836 and the maximum was 5638367681486. Subtracting and dividing by 2M gives precisely the reported fraction. Complementary windows have opposite centered counts, which explains why the two spreads agree. These checks certify the values at the two lengths. Excluding every other length or additional ties requires a global certificate. The asymptotic question remains open.
+
+Build the fixed-length verifier with a C++20 compiler and run it without arguments. It streams the register from two offsets, checks that its first return to state 1 occurs at the full period, and prints the offsets attaining the extremes. The first row is a degree-12 one-step sanity check. [Verifier](verification/fixed_windows_28.cpp) · [Exact output](verification/fixed_windows_28.csv)
